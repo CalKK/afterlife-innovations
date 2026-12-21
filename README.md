@@ -1,4 +1,4 @@
-# Afterlife Innovations — website
+# Afterlife Innovations website
 
 *Where batteries begin again.*
 
