@@ -1,0 +1,6 @@
+afterlife-preview-single-file.html
+*.zip
+.DS_Store
+node_modules/
+.env
+.env.*

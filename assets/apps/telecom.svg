@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" font-family="JetBrains Mono, monospace">
+<defs>
+<pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb22e" stop-opacity=".55"/><stop offset="1" stop-color="#ffb22e" stop-opacity="0"/></radialGradient>
+<radialGradient id="bg" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#1d1712"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient>
+</defs>
+<style>
+.l{fill:none;stroke:#e9e7e1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#15161a}
+.flow{fill:none;stroke:#ffb22e;stroke-width:2;stroke-dasharray:3 7;animation:fl 1s linear infinite}
+.flowg{fill:none;stroke:#2ee68a;stroke-width:2;stroke-dasharray:3 7;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-20}}
+.bar{fill:#2ee68a;animation:ch 2.4s ease-in-out infinite}
+.bar.b2{animation-delay:.3s}.bar.b3{animation-delay:.6s}.bar.b4{animation-delay:.9s}
+@keyframes ch{0%,100%{opacity:.25}40%,80%{opacity:1}}
+.pulse{animation:pu 2s ease-in-out infinite}
+@keyframes pu{0%,100%{opacity:.45}50%{opacity:1}}
+.blink{animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:.15}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 3s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.slide{animation:sl 1.1s linear infinite}
+@keyframes sl{from{transform:translateX(30px);opacity:0}40%{opacity:1}to{transform:translateX(-40px);opacity:0}}
+.tag{fill:#9a9ca3;font-size:9px;letter-spacing:1.5px}
+</style>
+<rect width="400" height="250" fill="url(#bg)"/><rect width="400" height="250" fill="url(#g)"/>
+<line x1="0" y1="218" x2="400" y2="218" stroke="#e9e7e1" stroke-opacity=".25" stroke-width="1.5"/>
+<text x="20" y="28" class="tag">ICT &amp; TELECOM BACKUP</text>
+<path class="l" d="M110 218L148 60M186 218L148 60M118 186h60M124 156h48M131 126h34M138 96h20M118 186l54-30M172 186l-48-30M124 156l41-30M172 156l-41-30M131 126l27-30M165 126l-27-30"/>
+<rect x="136" y="64" width="9" height="22" rx="2" fill="#4c8dff"/><rect x="151" y="64" width="9" height="22" rx="2" fill="#4c8dff"/>
+<circle cx="148" cy="52" r="4" fill="#ff5a1f" class="blink"/>
+<g fill="none" stroke="#33c3ff" stroke-width="2" stroke-linecap="round">
+<path class="pulse" d="M176 46a40 40 0 0 1 0 40"/><path class="pulse" style="animation-delay:.4s" d="M190 36a58 58 0 0 1 0 60"/><path class="pulse" style="animation-delay:.8s" d="M204 26a76 76 0 0 1 0 80"/>
+<path class="pulse" d="M120 46a40 40 0 0 0 0 40"/><path class="pulse" style="animation-delay:.4s" d="M106 36a58 58 0 0 0 0 60"/></g>
+<rect x="232" y="118" width="120" height="100" rx="6" class="l f"/>
+<rect x="244" y="130" width="96" height="16" rx="3" fill="#1b1c21" stroke="#e9e7e1" stroke-opacity=".4"/><rect x="244" y="152" width="96" height="16" rx="3" fill="#1b1c21" stroke="#e9e7e1" stroke-opacity=".4"/>
+<circle cx="252" cy="138" r="2.5" fill="#2ee68a" class="blink"/><circle cx="260" cy="138" r="2.5" fill="#2ee68a"/><circle cx="268" cy="138" r="2.5" fill="#ffb22e" class="blink" style="animation-delay:.5s"/>
+<circle cx="252" cy="160" r="2.5" fill="#2ee68a"/><circle cx="260" cy="160" r="2.5" fill="#2ee68a" class="blink" style="animation-delay:.3s"/>
+<rect class="bar b1" x="246" y="178" width="19" height="30" rx="3"/><rect class="bar b2" x="269" y="178" width="19" height="30" rx="3"/><rect class="bar b3" x="292" y="178" width="19" height="30" rx="3"/><rect class="bar b4" x="315" y="178" width="19" height="30" rx="3"/>
+<path class="flowg" d="M232 168C210 168 196 150 182 140"/>
+</svg>

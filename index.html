@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Afterlife Innovations — Where batteries begin again</title>
+<meta name="description" content="Afterlife Innovations repurposes end-of-life lithium-ion cells into certified, intelligent energy storage — tracked cell-by-cell by Afterlife Intelligence." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/png" href="assets/logo/favicon.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader">
+  <div class="pl-logo"><img src="assets/logo/mark-light.png" alt="" class="pl-dim" /><img src="assets/logo/mark-light.png" alt="" class="pl-full" id="plFull" /></div>
+  <div class="pl-num"><span id="plNum">0</span>%</div>
+  <div class="pl-tag">Where batteries begin again</div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#hero" class="brand" aria-label="Afterlife Innovations home">
+    <img class="brand-mark mk-l" src="assets/logo/mark-light.png" alt="" />
+    <img class="brand-mark mk-d" src="assets/logo/mark-dark.png" alt="" />
+    <span class="brand-text">Afterlife<b>Innovations</b></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#traction">Traction</a>
+    <a href="#products">Products</a>
+    <a href="#applications">Applications</a>
+    <a href="#team">Team</a>
+    <a href="#contact" class="nav-cta">Partner with us</a>
+  </nav>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <canvas class="embers" id="embers"></canvas>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Afterlife Innovations LTD · Where batteries begin again</p>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line"><span class="w">Every</span> <span class="w">cell</span></span>
+        <span class="line"><span class="w">deserves</span> <span class="w">a</span></span>
+        <span class="line"><span class="w outline-text">second</span> <span class="w outline-text">life.</span></span>
+      </h1>
+      <p class="hero-sub">We rise end-of-life lithium-ion cells from the e-waste pile into certified, intelligent energy storage — every cell graded, passported and watched live by <b>Afterlife&nbsp;Intelligence</b>.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-light">Explore our products <span class="arr">→</span></a>
+        <a href="#contact" class="btn btn-ghost">Send us cells</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>18650</b><span>Li-ion focus</span></div>
+        <div><b>BAaaS</b><span>Battery Analytics as a Service</span></div>
+        <div><b>A·B·C</b><span>Cell grading tiers</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="emblem" id="emblem" role="img" aria-label="The Afterlife Innovations phoenix landing on its battery">
+        <div class="em-glow" id="emGlow"></div>
+        <div class="em-ring" id="emRing"></div>
+        <img class="em-layer" id="emBattery" src="assets/logo/phx-battery.png" alt="" />
+        <img class="em-layer" id="emTail" src="assets/logo/phx-tail.png" alt="" />
+        <div class="em-layer" id="phx">
+          <img class="em-layer" id="wingL" src="assets/logo/phx-wing-l.png" alt="" />
+          <img class="em-layer" id="wingR" src="assets/logo/phx-wing-r.png" alt="" />
+          <img class="em-layer" id="phxBody" src="assets/logo/phx-body.png" alt="" />
+        </div>
+      </div>
+      <p class="em-tag" id="emTag"><span>AFTERLIFE INNOVATIONS</span><small>Where batteries begin again</small></p>
+      <div class="hero-badge" id="heroBadge"><span class="live"></span> Passport: <b>Tier A</b> · SOH 96.9%</div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue"><span>Scroll</span><i></i></a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about light" id="about">
+  <div class="wrap">
+    <p class="kicker">01 — About</p>
+    <h2 class="about-statement reveal-lines">
+      We turn
+      <span class="anno" data-anno="circle">retired<svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M18 44C10 20 70 6 120 8c46 2 76 16 70 36-6 22-70 32-120 28C30 70 8 58 14 40 22 22 60 14 96 12"/></svg></span>
+      lithium-ion cells into
+      <span class="anno" data-anno="underline">certified<svg viewBox="0 0 200 30" preserveAspectRatio="none"><path d="M4 16c40-8 90-10 190-4M30 24c50-6 100-6 150-2"/></svg></span>
+      energy storage.
+      <span class="note note-a">from laptops, e-bikes &amp; power tools<svg viewBox="0 0 80 60"><path d="M4 6c30 0 54 14 66 44M58 42l12 10 4-16"/></svg></span>
+      <span class="note note-b"><svg viewBox="0 0 80 60"><path d="M76 54C50 54 20 40 10 8M4 22l6-14 12 8"/></svg>tested · graded · tracked</span>
+    </h2>
+
+    <div class="about-grid">
+      <div class="about-diagram">
+        <svg viewBox="0 0 520 520" id="aboutCell">
+          <defs>
+            <linearGradient id="aCell" x1="0" x2="1"><stop offset="0" stop-color="#e9e9e4"/><stop offset=".3" stop-color="#ffffff"/><stop offset="1" stop-color="#d6d6d0"/></linearGradient>
+          </defs>
+          <rect x="200" y="80" width="120" height="360" rx="26" fill="url(#aCell)" stroke="#0a0a0b" stroke-width="2.5"/>
+          <rect x="232" y="62" width="56" height="22" rx="6" fill="#0a0a0b"/>
+          <clipPath id="aClip"><rect x="200" y="80" width="120" height="360" rx="26"/></clipPath>
+          <rect x="200" y="300" width="120" height="140" fill="#2ee68a" opacity=".9" class="a-level" clip-path="url(#aClip)"/>
+          <rect x="200" y="80" width="120" height="360" rx="26" fill="none" stroke="#0a0a0b" stroke-width="2.5"/>
+          <text x="260" y="200" text-anchor="middle" class="a-celltxt">18650</text>
+          <text x="260" y="222" text-anchor="middle" class="a-celltxt sm">2nd LIFE</text>
+          <g class="callouts" fill="none" stroke="#0a0a0b" stroke-width="2" stroke-linecap="round">
+            <path class="draw" d="M200 130 C178 126 168 96 150 92"/>
+            <path class="draw" d="M320 170 C342 166 352 132 370 128"/>
+            <path class="draw" d="M200 330 C178 334 168 368 150 372"/>
+            <path class="draw" d="M320 400 C342 404 352 440 370 444"/>
+          </g>
+          <g class="dots" fill="#ff5a1f"><circle cx="200" cy="130" r="5"/><circle cx="320" cy="170" r="5"/><circle cx="200" cy="330" r="5"/><circle cx="320" cy="400" r="5"/></g>
+        </svg>
+        <span class="callout c1"><b>OCV + DCIR</b>on intake</span>
+        <span class="callout c2"><b>Capacity</b>verified on UBA5</span>
+        <span class="callout c3"><b>Graded</b>Tier A / B / C</span>
+        <span class="callout c4"><b>Passport</b>AFI-LIIO-18650-…</span>
+      </div>
+      <div class="pillars">
+        <article class="pillar"><span class="pn">01</span><h3>Recover</h3><p>Cells others write off as e-waste.</p></article>
+        <article class="pillar"><span class="pn">02</span><h3>Requalify</h3><p>Tested, graded &amp; issued a digital passport.</p></article>
+        <article class="pillar"><span class="pn">03</span><h3>Repower</h3><p>Matched into packs — and monitored live.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACTION ============ -->
+<section class="traction dark" id="traction">
+  <div class="wrap">
+    <p class="kicker">02 — Traction</p>
+    <h2 class="sec-title">Early. Measured. <span class="ember-text">Moving.</span></h2>
+    <div class="stats">
+      <div class="stat">
+        <b class="count" data-to="876">0</b>
+        <span>cells registered in our inventory</span>
+        <em class="scribble s1">and counting ↗</em>
+      </div>
+      <div class="stat">
+        <b class="count" data-to="88">0</b>
+        <span>cells live in our 8S11P pilot pack</span>
+        <em class="scribble s2">all nominal ✓</em>
+      </div>
+      <div class="stat">
+        <b class="count" data-to="29.6" data-dec="1">0</b><i>V</i>
+        <span>nominal pilot pack, twinned 24/7</span>
+      </div>
+      <div class="stat">
+        <b class="count" data-to="3">0</b>
+        <span>grade tiers from bespoke algorithms</span>
+        <em class="scribble s3">A · B · C</em>
+      </div>
+    </div>
+    <div class="logos">
+      <span class="logos-label">Partners</span>
+      <span class="partner">Strathmore University</span>
+      <span class="partner">CEPREC</span>
+    </div>
+    <div class="awards">
+      <span class="logos-label">Awards &amp; press</span>
+      <div class="award-grid">
+        <a class="award-card" href="https://www.energymentors.org/ptc-winners-2025" target="_blank" rel="noopener">
+          <span class="aw-ico">🏆</span><small>Energy Mentors</small><b>PTC Winners 2025</b><i>↗</i>
+        </a>
+        <a class="award-card" href="https://strathmore.edu/news-articles/strathmore-innovators-transform-e-waste-into-opportunities/" target="_blank" rel="noopener">
+          <span class="aw-ico">📰</span><small>Strathmore University News</small><b>Strathmore innovators transform e-waste into opportunities</b><i>↗</i>
+        </a>
+        <a class="award-card" href="https://www.youtube.com/watch?v=qgE5EDjO2cA" target="_blank" rel="noopener">
+          <span class="aw-ico">▶</span><small>YouTube</small><b>Watch the feature</b><i>↗</i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS INTRO ============ -->
+<section class="products-intro light" id="products">
+  <div class="wrap">
+    <p class="kicker">03 — Products</p>
+    <h2 class="big-split">Two products.<br/><span class="muted">One cell-level truth.</span></h2>
+    <div class="prod-tabs">
+      <a href="#registry" class="prod-tab"><span>A</span><div><b>Afterlife Intelligence Inventory Registry</b><small>Register · Test · Grade · Build</small></div></a>
+      <a href="#twin" class="prod-tab"><span>B</span><div><b>Afterlife Intelligence Digital Twin</b><small>BAaaS — monitor · simulate · predict · optimise</small></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTRY (pinned) ============ -->
+<section class="registry light" id="registry">
+  <div class="reg-pin">
+    <div class="reg-left">
+      <p class="kicker">Product A · Inventory Registry</p>
+      <h2 class="reg-title">From intake to pack,<br/>every cell has a <span class="hl">passport</span>.</h2>
+      <ol class="reg-steps">
+        <li class="active"><span class="sn">01</span><div><b>Register</b><p>Scan in. Code, chemistry, OCV &amp; DCIR logged.</p></div></li>
+        <li><span class="sn">02</span><div><b>Upload tests</b><p>Drop UBA5 files — capacity is parsed automatically.</p></div></li>
+        <li><span class="sn">03</span><div><b>Grade</b><p>Bespoke algorithms score SOH → Tier A / B / C.</p></div></li>
+        <li><span class="sn">04</span><div><b>Build packs</b><p>Cells matched to packs only when thresholds pass.</p></div></li>
+      </ol>
+      <div class="reg-progress"><i id="regBar"></i></div>
+    </div>
+
+    <div class="reg-right">
+      <div class="passport-stack">
+        <div class="ghost g2"></div><div class="ghost g1"></div>
+        <div class="passport" id="passport">
+          <div class="pp-scan"></div>
+          <header class="pp-head">
+            <div class="pp-brand"><span class="pp-logo">AI</span><div><b>Cell Passport</b><small>Afterlife Intelligence · Registry</small></div></div>
+            <div class="pp-status" id="ppStatus" data-s="intake"><i></i><span>INTAKE</span></div>
+          </header>
+          <div class="pp-id">
+            <div class="pp-code-wrap"><small>Battery code</small><div class="pp-code" id="ppCode">AFI-LIIO-18650-6XTQ5</div></div>
+            <div class="pp-grade" id="ppGrade"><small>Grade</small><b>—</b></div>
+          </div>
+          <div class="pp-grid">
+            <div class="f"><small>Cell ID</small><b data-f="id">#781</b></div>
+            <div class="f"><small>Manufacturer</small><b data-f="mfr">Samsung SDI</b></div>
+            <div class="f"><small>Chemistry</small><b data-f="chem">Li-ion · NMC</b></div>
+            <div class="f"><small>Format</small><b>18650</b></div>
+            <div class="f m"><small>OCV</small><b data-f="ocv">3.844 V</b></div>
+            <div class="f m"><small>DCIR</small><b data-f="dcir">32.2 mΩ</b></div>
+            <div class="f m pending" data-gate="1"><small>Measured capacity</small><b data-f="cap">2,412 mAh</b></div>
+            <div class="f m soh pending" data-gate="2">
+              <small>SOH</small>
+              <div class="soh-row"><b data-f="soh">96.9%</b><svg viewBox="0 0 36 36" class="soh-ring"><circle cx="18" cy="18" r="15" class="tr"/><circle cx="18" cy="18" r="15" class="pr" id="sohRing"/></svg></div>
+            </div>
+          </div>
+          <div class="pp-upload pending" data-gate="1"><span class="file">UBA5_781_cycle.csv</span><span class="bar"><i></i></span><span class="ok">parsed ✓</span></div>
+          <div class="pp-pack pending" data-gate="3">
+            <div class="pk-head"><b>Assigned → PACK-8S11P-001</b><span>slot S3·P7</span></div>
+            <div class="pk-grid" id="pkGrid"></div>
+            <ul class="pk-checks">
+              <li>SOH ≥ 80% <i>✓</i></li><li>ΔDCIR ≤ 5 mΩ <i>✓</i></li><li>ΔCapacity ≤ 3% <i>✓</i></li>
+            </ul>
+          </div>
+          <footer class="pp-foot">
+            <div class="barcode" aria-hidden="true"></div>
+            <span>Intake 2026-11-28 · Nairobi</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="launch light" id="registryLaunch">
+  <div class="wrap">
+    <a class="launch-card" href="https://afterlife-intelligence-frontend-production.up.railway.app/inventory" target="_blank" rel="noopener">
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span>afterlife-intelligence / cell-inventory</span></div>
+        <div class="browser-shot" style="background-image:url('assets/inventory-preview.png')"></div>
+      </div>
+      <div class="launch-overlay">
+        <p class="kicker">Live system</p>
+        <h3>Open the Inventory Registry</h3>
+        <span class="btn btn-dark">Launch registry <span class="arr">↗</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ DIGITAL TWIN (pinned 3D) ============ -->
+<section class="twin-intro dark" id="twin">
+  <div class="wrap">
+    <p class="kicker">Product B · Digital Twin · BAaaS</p>
+    <h2 class="big-split">The pack, <span class="ember-text">alive</span> in software.</h2>
+    <p class="lead">Monitor. Simulate. Predict. Optimise. Scroll to take it apart.</p>
+  </div>
+</section>
+
+<section class="twin dark" id="twinStage">
+  <div class="twin-pin">
+    <canvas id="twinCanvas"></canvas>
+    <div class="twin-labels" id="twinLabels"></div>
+
+    <div class="twin-caption" id="twinCaption">
+      <div class="tc-count"><span id="tcNum">01</span> / 10</div>
+      <div class="tc-list">
+        <div class="tc" data-i="0"><h3>The Afterlife Pack</h3><p>8S11P · 88 × 18650 cells · BMS on top · inverter beside, split by a steel slab.</p></div>
+        <div class="tc" data-i="1"><h3>Exploded</h3><p>Every layer, pulled apart.</p></div>
+        <div class="tc" data-i="2"><h3>AC Output</h3><p>2-gang 13 A receptacle — plug straight in.</p></div>
+        <div class="tc" data-i="3"><h3>Ventilation</h3><p>Louvred vents keep the inverter breathing.</p></div>
+        <div class="tc" data-i="4"><h3>AC Input</h3><p>Cord gland &amp; grommeted entry for grid / generator charging.</p></div>
+        <div class="tc" data-i="5"><h3>The Shell</h3><p>Mild steel, powder coated. Built for Nairobi dust &amp; rain.</p></div>
+        <div class="tc" data-i="6"><h3>Into the pack</h3><p>8 series banks × 11 cells in parallel.</p></div>
+        <div class="tc" data-i="7"><h3>One cell, fully known</h3><p>Live metrics vs. its passport. <b>SOC, SOH &amp; capacity estimated by a Kalman filter.</b></p></div>
+        <div class="tc" data-i="8"><h3>The data path</h3><p>BMS → RS485-to-TTL → MAX485 → ESP32, powered by an LM2596 buck from the pack.</p></div>
+        <div class="tc" data-i="9"><h3>The whole pack</h3><p>Streamed to Afterlife Intelligence, second by second.</p></div>
+      </div>
+      <div class="tc-bar"><i id="tcBar"></i></div>
+    </div>
+
+    <!-- material swatch -->
+    <div class="twin-panel material" id="panelMaterial">
+      <p class="kicker">Material stack</p>
+      <div class="layers">
+        <div class="layer l3"><b>Polyester powder coat</b><span>60–80 µm · cured ~200 °C</span></div>
+        <div class="layer l2"><b>Zinc-phosphate pretreatment</b><span>corrosion barrier</span></div>
+        <div class="layer l1"><b>Mild steel sheet</b><span>1.2 mm · cold-rolled</span></div>
+      </div>
+    </div>
+
+    <!-- cell metrics -->
+    <div class="twin-panel cellcard" id="panelCell">
+      <header><div><small>Cell</small><b>S8 · P2</b></div><span class="live-pill"><i></i>LIVE</span></header>
+      <div class="cc-top">
+        <div class="cc-ring">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="tr"/><circle cx="60" cy="60" r="50" class="pr" id="socRing"/></svg>
+          <div class="cc-ring-txt"><b id="socVal">0</b><small>SOC %</small><em>Kalman</em></div>
+        </div>
+        <div class="cc-vt">
+          <div class="cc-m"><small>Voltage</small><b><span class="cnum" data-to="3.612" data-dec="3">0</span> V</b><svg class="spark" viewBox="0 0 100 24"><path d="M0 14 L10 12 L20 15 L30 11 L40 13 L50 9 L60 12 L70 10 L80 13 L90 11 L100 12"/></svg></div>
+          <div class="cc-m"><small>Temperature</small><b><span class="cnum" data-to="26.1" data-dec="1">0</span> °C</b><div class="thermo"><i style="--w:38%"></i></div></div>
+          <div class="cc-m"><small>DCIR</small><b><span class="cnum" data-to="21.4" data-dec="1">0</span> mΩ</b><div class="thermo dc"><i style="--w:28%"></i></div></div>
+        </div>
+      </div>
+      <div class="cc-pairs">
+        <div class="pair">
+          <div class="pair-h"><small>SOH</small><span><em>Passport</em> <b class="cnum" data-to="94.2" data-dec="1">0</b>% · <em class="k">Live</em> <b class="cnum k" data-to="93.6" data-dec="1">0</b>%</span></div>
+          <div class="pbar"><i class="pass" style="--w:94.2%"></i><i class="live" style="--w:93.6%"></i></div>
+        </div>
+        <div class="pair">
+          <div class="pair-h"><small>Capacity</small><span><em>Passport</em> <b class="cnum" data-to="2480" data-sep="1">0</b> · <em class="k">Live</em> <b class="cnum k" data-to="2451" data-sep="1">0</b> mAh</span></div>
+          <div class="pbar"><i class="pass" style="--w:82.6%"></i><i class="live" style="--w:81.7%"></i></div>
+        </div>
+      </div>
+      <div class="kalman">
+        <svg viewBox="0 0 300 70" preserveAspectRatio="none">
+          <path class="band" d="M0 34 C40 30 80 40 120 33 S200 26 240 31 S290 30 300 29 L300 43 C290 44 270 45 240 45 S160 40 120 47 S40 44 0 48 Z"/>
+          <g class="meas"></g>
+          <path class="est" d="M0 41 C40 37 80 43 120 40 S200 33 240 38 S290 37 300 36"/>
+        </svg>
+        <p><b>Kalman filter</b> fuses noisy voltage &amp; current into stable SOC, SOH &amp; capacity estimates.</p>
+      </div>
+    </div>
+
+    <!-- data legend -->
+    <div class="twin-panel datapath" id="panelData">
+      <p class="kicker">Telemetry chain</p>
+      <ol class="chain">
+        <li><b>BMS</b><span>cell voltages, temp, current</span></li>
+        <li><b>RS485-to-TTL</b><span>protocol bridge</span></li>
+        <li><b>MAX485</b><span>differential transceiver</span></li>
+        <li><b>ESP32</b><span>edge compute + Wi-Fi uplink</span></li>
+      </ol>
+      <div class="power-note"><i></i><b>LM2596</b> steps the 29.6 V pack down to 5 V for the ESP32</div>
+      <div class="legend"><span class="lg d"></span>Data <span class="lg p"></span>Power</div>
+    </div>
+
+    <!-- pack metrics -->
+    <div class="twin-panel packdash" id="panelPack">
+      <div class="pd-head"><b>PACK-8S11P-001</b><span class="live-pill"><i></i>STREAMING</span></div>
+      <div class="pd-grid">
+        <div class="pd"><small>Pack voltage</small><b><span class="cnum" data-to="28.71" data-dec="2">0</span> V</b><span>Nominal 29.6 V</span></div>
+        <div class="pd"><small>Pack current</small><b><span class="cnum" data-to="-1.07" data-dec="2">0</span> A</b><span>Mode: discharging</span></div>
+        <div class="pd"><small>Avg bank voltage (8S)</small><b><span class="cnum" data-to="3.589" data-dec="3">0</span> V</b><span>Min 3.569 / Max 3.666</span></div>
+        <div class="pd"><small>Pack temperature</small><b><span class="cnum" data-to="25.8" data-dec="1">0</span> °C</b><span>NTC probe</span></div>
+      </div>
+      <div class="pd-health"><span class="h n"><b>88</b>nominal</span><span class="h w"><b>0</b>warning</span><span class="h c"><b>0</b>critical</span></div>
+    </div>
+
+    <div class="twin-hint" id="twinHint">Scroll ↓</div>
+  </div>
+</section>
+
+<section class="launch dark" id="twinLaunch">
+  <div class="wrap">
+    <a class="launch-card" href="https://fpu-digital-twin.vercel.app" target="_blank" rel="noopener">
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span>afterlife-intelligence / digital-twin / PACK-8S11P-001</span></div>
+        <div class="browser-shot" style="background-image:url('assets/digital-twin-preview.png')"></div>
+      </div>
+      <div class="launch-overlay">
+        <p class="kicker">Live system</p>
+        <h3>Open the Digital Twin</h3>
+        <span class="btn btn-ember">Launch twin <span class="arr">↗</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ APPLICATIONS ============ -->
+<section class="applications light" id="applications">
+  <div class="wrap">
+    <p class="kicker">04 — Applications</p>
+    <h2 class="sec-title">Where second-life cells <span class="hl">go to work</span>.</h2>
+    <div class="apps">
+      <article class="app">
+        <img src="assets/apps/solar.svg" alt="Illustration: a solar-powered home storing energy in a second-life battery" loading="lazy" />
+        <div class="app-b"><span>01</span><h3>Solar home storage</h3><p>Affordable backup for households on and off the grid.</p></div>
+      </article>
+      <article class="app">
+        <img src="assets/apps/kiosk.svg" alt="Illustration: a kiosk running lights and a fridge from a battery" loading="lazy" />
+        <div class="app-b"><span>02</span><h3>SMEs &amp; kiosks</h3><p>Keep tills, fridges and lights on through outages.</p></div>
+      </article>
+      <article class="app">
+        <img src="assets/apps/emobility.svg" alt="Illustration: an e-bike with a graded battery pack" loading="lazy" />
+        <div class="app-b"><span>03</span><h3>Light e-mobility</h3><p>Graded packs for e-bikes and three-wheelers.</p></div>
+      </article>
+      <article class="app">
+        <img src="assets/apps/telecom.svg" alt="Illustration: a telecom tower with a battery backup cabinet" loading="lazy" />
+        <div class="app-b"><span>04</span><h3>ICT &amp; telecom backup</h3><p>Monitored storage for routers, base stations and labs.</p></div>
+      </article>
+      <article class="app">
+        <img src="assets/apps/clinic.svg" alt="Illustration: a clinic with solar panels, a vaccine fridge and battery storage" loading="lazy" />
+        <div class="app-b"><span>05</span><h3>Schools &amp; clinics</h3><p>Lights, laptops and vaccine fridges that stay on.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPACT ============ -->
+<section class="impact dark" id="impact">
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <span>Recover</span><i>✦</i><span class="o">Requalify</span><i>✦</i><span>Repower</span><i>✦</i><span class="o">Reimagine</span><i>✦</i>
+      <span>Recover</span><i>✦</i><span class="o">Requalify</span><i>✦</i><span>Repower</span><i>✦</i><span class="o">Reimagine</span><i>✦</i>
+    </div>
+  </div>
+  <div class="wrap impact-grid">
+    <div class="imp"><span class="imp-ico">♻</span><h3>Less e-waste</h3><p>Usable cells stay out of landfills and open burning.</p></div>
+    <div class="imp"><span class="imp-ico">⚡</span><h3>Cheaper storage</h3><p>Second-life cells cut the cost of clean backup power.</p></div>
+    <div class="imp"><span class="imp-ico">⌁</span><h3>Data, not guesswork</h3><p>Every pack ships with a passport and a live twin.</p></div>
+    <div class="imp"><span class="imp-ico">✦</span><h3>Local skills</h3><p>Green-tech jobs in testing, assembly and analytics.</p></div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="team light" id="team">
+  <div class="wrap">
+    <p class="kicker">05 — Team</p>
+    <h2 class="sec-title">The people behind the <span class="hl">afterlife</span>.</h2>
+    <div class="team-wrap">
+      <figure class="team-photo">
+        <img src="assets/team.jpg" alt="The Afterlife Innovations team" loading="lazy" />
+        <figcaption><span class="live"></span> The Afterlife Innovations team</figcaption>
+      </figure>
+      <div class="team-side">
+        <p class="team-lead">Five builders. One mission: no usable cell left behind.</p>
+        <ol class="team-list">
+          <li><span>01</span><a href="https://www.linkedin.com/in/calvin-kinyanjui-95734222a/" target="_blank" rel="noopener"><b>Calvin Kinyanjui</b><small>Chief Product Officer</small><em>LinkedIn ↗</em></a></li>
+          <li><span>02</span><a href="https://api.whatsapp.com/send/?phone=254714248747&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener"><b>Jeremy Kering</b><small>Chief Research Officer</small><em>WhatsApp ↗</em></a></li>
+          <li><span>03</span><a href="https://www.linkedin.com/in/morris-murigi-4b412b1b7/" target="_blank" rel="noopener"><b>Morris Murigi</b><small>Chief Executive Officer</small><em>LinkedIn ↗</em></a></li>
+          <li><span>04</span><a href="https://www.linkedin.com/in/gabriel-musyoki-aab417220/" target="_blank" rel="noopener"><b>Gabriel Musyoki</b><small>Chief Technology Officer</small><em>LinkedIn ↗</em></a></li>
+          <li><span>05</span><a href="https://www.linkedin.com/in/andy-onyango-junior-338103249/" target="_blank" rel="noopener"><b>Andy Onyango</b><small>Chief Operating Officer</small><em>LinkedIn ↗</em></a></li>
+        </ol>
+        <p class="team-note">Left to right, as pictured.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact dark" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker">06 — Contact</p>
+      <h2 class="contact-title">Got tired cells?<br/><span class="ember-text">Let's wake them up.</span></h2>
+      <ul class="contact-list">
+        <li><small>Email</small><a href="mailto:afterlifebatteries@gmail.com">afterlifebatteries@gmail.com</a></li>
+        <li><small>Phone</small><a href="tel:+254792902821">+254 792 902 821</a></li>
+        <li><small>Location</small><span>Nairobi, Kenya</span></li>
+        <li><small>Follow</small><span class="contact-social"><a href="https://www.linkedin.com/company/afterlife-innovations/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/afterlife.innovations/" target="_blank" rel="noopener">Instagram ↗</a></span></li>
+      </ul>
+    </div>
+    <div class="inquiry">
+      <img src="assets/logo/mark-light.png" alt="" class="inq-mark" />
+      <h3>Request an inquiry</h3>
+      <p>Supplying cells, buying a pack or trying Afterlife Intelligence — tell us what you need and we'll get back to you.</p>
+      <a class="btn btn-light inq-btn" href="mailto:afterlifebatteries@gmail.com?subject=Inquiry%20%E2%80%94%20Afterlife%20Innovations&amp;body=Hello%20Afterlife%20Innovations%2C%0A%0AName%3A%20%0AOrganisation%3A%20%0AI%27m%20interested%20in%3A%20%0A%0AMessage%3A%20%0A">Request inquiry <span class="arr">→</span></a>
+      <span class="inq-mail">afterlifebatteries@gmail.com</span>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="wrap foot-row">
+      <div class="foot-brand"><img src="assets/logo/mark-light.png" alt="Afterlife Innovations logo" /><div><b>AFTERLIFE INNOVATIONS</b><small>Where batteries begin again</small></div></div>
+      <span>© <span id="yr">2026</span> Afterlife Innovations LTD</span>
+      <span class="socials"><a href="https://www.linkedin.com/company/afterlife-innovations/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/afterlife.innovations/" target="_blank" rel="noopener">Instagram</a><a href="mailto:afterlifebatteries@gmail.com">Email</a></span>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="twin.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

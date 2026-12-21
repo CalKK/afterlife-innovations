@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" font-family="JetBrains Mono, monospace">
+<defs>
+<pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb22e" stop-opacity=".55"/><stop offset="1" stop-color="#ffb22e" stop-opacity="0"/></radialGradient>
+<radialGradient id="bg" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#1d1712"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient>
+</defs>
+<style>
+.l{fill:none;stroke:#e9e7e1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:#15161a}
+.flow{fill:none;stroke:#ffb22e;stroke-width:2;stroke-dasharray:3 7;animation:fl 1s linear infinite}
+.flowg{fill:none;stroke:#2ee68a;stroke-width:2;stroke-dasharray:3 7;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-20}}
+.bar{fill:#2ee68a;animation:ch 2.4s ease-in-out infinite}
+.bar.b2{animation-delay:.3s}.bar.b3{animation-delay:.6s}.bar.b4{animation-delay:.9s}
+@keyframes ch{0%,100%{opacity:.25}40%,80%{opacity:1}}
+.pulse{animation:pu 2s ease-in-out infinite}
+@keyframes pu{0%,100%{opacity:.45}50%{opacity:1}}
+.blink{animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:.15}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 3s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.slide{animation:sl 1.1s linear infinite}
+@keyframes sl{from{transform:translateX(30px);opacity:0}40%{opacity:1}to{transform:translateX(-40px);opacity:0}}
+.tag{fill:#9a9ca3;font-size:9px;letter-spacing:1.5px}
+</style>
+<rect width="400" height="250" fill="url(#bg)"/><rect width="400" height="250" fill="url(#g)"/>
+<line x1="0" y1="218" x2="400" y2="218" stroke="#e9e7e1" stroke-opacity=".25" stroke-width="1.5"/>
+<text x="20" y="28" class="tag">SOLAR + 2ND-LIFE STORAGE</text>
+<circle cx="330" cy="58" r="44" fill="url(#glow)" class="pulse"/><circle cx="330" cy="58" r="17" fill="#ffb22e"/>
+<g stroke="#ffb22e" stroke-width="2" stroke-linecap="round" class="spin"><path d="M330 30v-8M330 94v-8M302 58h-8M366 58h-8M310 38l-6-6M356 84l-6-6M350 38l6-6M304 84l6-6"/></g>
+<path class="l f" d="M110 218V138h140v80"/>
+<path class="l" d="M96 142l84-62 84 62"/>
+<g transform="rotate(36.4 222 111)"><rect x="190" y="99" width="66" height="22" rx="2" fill="#1c2b4a" stroke="#4c8dff" stroke-width="1.5"/><path d="M206 99v22M223 99v22M239 99v22M190 110h66" stroke="#4c8dff" stroke-width="1" opacity=".7"/></g>
+<rect x="166" y="178" width="28" height="40" class="l f"/>
+<rect x="126" y="158" width="28" height="24" fill="#ffb22e" class="pulse"/><rect x="126" y="158" width="28" height="24" class="l"/>
+<rect x="206" y="158" width="28" height="24" fill="#ffb22e" opacity=".8" class="pulse"/><rect x="206" y="158" width="28" height="24" class="l"/>
+<path class="flow" d="M312 74C290 90 270 96 256 104"/>
+<path class="flowg" d="M260 126C292 130 300 140 300 152"/>
+<g><rect x="294.0" y="151" width="14" height="6" rx="2" fill="#e9e7e1"/><rect x="284" y="156" width="34" height="58" rx="7" class="l f"/><rect class="bar b4" x="289" y="161.0" width="24" height="9.7" rx="2"/><rect class="bar b3" x="289" y="173.3" width="24" height="9.7" rx="2"/><rect class="bar b2" x="289" y="185.6" width="24" height="9.7" rx="2"/><rect class="bar b1" x="289" y="197.9" width="24" height="9.7" rx="2"/></g><path class="flow" d="M284 196H252"/></svg>
