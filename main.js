@@ -193,7 +193,6 @@ ScrollTrigger.create({
   }
 });
 gsap.from('.app', { scrollTrigger: { trigger: '.apps', start: 'top 85%' }, y: 50, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out' });
-gsap.from('.award-card', { scrollTrigger: { trigger: '.awards', start: 'top 85%' }, y: 30, opacity: 0, stagger: .1, duration: .7, ease: 'power3.out' });
 gsap.from('.partner', { scrollTrigger: { trigger: '.logos', start: 'top 85%' }, y: 20, opacity: 0, stagger: .1, duration: .6 });
 gsap.fromTo('.team-photo img', { scale: 1.15, filter: 'grayscale(1)' }, { scale: 1, filter: 'grayscale(0)', ease: 'none', scrollTrigger: { trigger: '.team-photo', start: 'top 85%', end: 'center 45%', scrub: true } });
 gsap.from('.team-list li', { scrollTrigger: { trigger: '.team-list', start: 'top 80%' }, x: 30, opacity: 0, stagger: .08, duration: .6, ease: 'power3.out' });
@@ -201,6 +200,47 @@ gsap.from('.team-list li', { scrollTrigger: { trigger: '.team-list', start: 'top
 /* ---------- section titles ---------- */
 $$('.sec-title, .big-split').forEach(t => gsap.from(t, { scrollTrigger: { trigger: t, start: 'top 82%' }, y: 60, opacity: 0, duration: 1, ease: 'power4.out' }));
 gsap.from('.prod-tab', { scrollTrigger: { trigger: '.prod-tabs', start: 'top 85%' }, y: 30, opacity: 0, stagger: .15, duration: .8 });
+
+/* =========================================================
+   AWARDS — 3D carousel that spins with scroll
+   ========================================================= */
+(function awards() {
+  const ring = $('#awRing'); if (!ring) return;
+  const originals = $$('.aw-card', ring), N = originals.length;
+  // 8 slots around the ring: each award appears twice (opposite sides) so neighbours are always visible
+  originals.forEach(c => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; ring.appendChild(k); });
+  const cards = $$('.aw-card', ring), SLOTS = cards.length, STEP = 360 / SLOTS;
+  const dots = $$('.aw-dots i'), num = $('#awNum');
+  const state = { rot: 0 };
+  let R = 0;
+  function layout() {
+    const w = ring.offsetWidth; R = (w / 2) / Math.tan(Math.PI / SLOTS) * 1.08;
+    cards.forEach((c, i) => c.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px)`);
+    paint();
+  }
+  function paint() {
+    ring.style.transform = `translateZ(${-R}px) rotateX(-4deg) rotateY(${state.rot}deg)`;
+    cards.forEach((c, i) => {
+      const f = Math.cos((i * STEP + state.rot) * Math.PI / 180);
+      c.style.filter = `brightness(${(0.25 + 0.75 * Math.max(0, f) ** 2).toFixed(3)}) saturate(${(0.4 + 0.6 * Math.max(0, f)).toFixed(3)})`;
+      c.style.pointerEvents = f > 0.95 ? 'auto' : 'none';
+    });
+    const active = ((Math.round(-state.rot / STEP) % N) + N) % N;
+    dots.forEach((d, i) => d.classList.toggle('on', i === active));
+    num.textContent = String(active + 1).padStart(2, '0');
+  }
+  layout(); addEventListener('resize', layout);
+  // one full extra turn for drama, landing on each award in turn
+  const TOTAL = STEP * (N - 1) + 360, STOPS = TOTAL / STEP;
+  gsap.to(state, {
+    rot: -TOTAL, ease: 'none', onUpdate: paint,
+    scrollTrigger: {
+      trigger: '#awards', pin: true, refreshPriority: 3, start: 'top top', end: () => '+=' + innerHeight * 3, scrub: .9, anticipatePin: 1,
+      snap: { snapTo: 1 / STOPS, duration: { min: .2, max: .6 }, ease: 'power2.inOut' }
+    }
+  });
+  gsap.from('.aw-head > *, .aw-nav, .aw-press', { scrollTrigger: { trigger: '#awards', start: 'top 70%' }, y: 30, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out' });
+})();
 
 /* =========================================================
    REGISTRY — the evolving cell passport
@@ -216,9 +256,56 @@ gsap.from('.prod-tab', { scrollTrigger: { trigger: '.prod-tabs', start: 'top 85%
   const steps = $$('.reg-steps li');
   const status = $('#ppStatus'), grade = $('#ppGrade');
   const STATES = [['intake', 'INTAKE'], ['tested', 'TESTED'], ['graded', 'GRADED'], ['assigned', 'IN PACK']];
+  // ---- guiding arrows: step on the left -> the field it fills on the passport ----
+  const pinEl = $('.reg-pin'), arrow = $('#regArrow'), note = $('#regNote'), hls = [$('#regHl1'), $('#regHl2'), $('#regHl3')];
+  const GUIDE = [
+    { t: '.pp-code-wrap', h: ['.pp-code-wrap', '[data-f=ocv]', '[data-f=dcir]'], note: 'Scan in: code, OCV & DCIR' },
+    { t: '.pp-upload', h: ['.pp-upload', '[data-f=cap]'], note: 'Upload UBA5 file: capacity' },
+    { t: '#ppGrade', h: ['#ppGrade', '[data-f=soh]'], note: 'Algorithm grades SOH: Tier A' },
+    { t: '.pp-pack', h: ['.pp-pack'], note: 'Passes thresholds: into the pack' },
+  ];
+  const box = sel => { const el = $(sel); return (el.closest('.f') || el); };
+  let gStage = 0;
+  function placeGuide() {
+    const P = pinEl.getBoundingClientRect();
+    if (P.bottom < 0 || P.top > innerHeight) return;
+    const g = GUIDE[gStage], li = steps[gStage].getBoundingClientRect(), T = box(g.t).getBoundingClientRect();
+    let sx, sy, ex, ey, c1x, c1y, c2x, c2y;
+    if (T.left > li.right + 40) { // side by side (desktop)
+      sx = li.right + 8 - P.left; sy = li.top + li.height / 2 - P.top;
+      ex = T.left - 14 - P.left; ey = T.top + T.height / 2 - P.top;
+      const dx = ex - sx; c1x = sx + dx * .45; c1y = sy - 90; c2x = ex - dx * .35; c2y = ey - 60;
+    } else { // stacked (mobile)
+      const edge = P.width - 10;
+      sx = li.right - 6 - P.left; sy = li.top + li.height / 2 - P.top;
+      ex = T.right - 24 - P.left; ey = T.top - 10 - P.top;
+      c1x = edge + 20; c1y = sy; c2x = edge; c2y = ey - 70;
+    }
+    arrow.setAttribute('d', `M${sx},${sy} C${c1x},${c1y} ${c2x},${c2y} ${ex},${ey}`);
+    const mx = .125 * sx + .375 * c1x + .375 * c2x + .125 * ex, my = .125 * sy + .375 * c1y + .375 * c2y + .125 * ey;
+    note.style.left = Math.max(8, Math.min(P.width - note.offsetWidth - 8, mx - note.offsetWidth / 2)) + 'px'; note.style.top = (my - note.offsetHeight - 10) + 'px';
+    hls.forEach((h, i) => {
+      const sel = g.h[i]; if (!sel) return;
+      const r = box(sel).getBoundingClientRect(), pad = 6;
+      Object.assign(h.style, { width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px', left: (r.left - P.left - pad) + 'px', top: (r.top - P.top - pad) + 'px' });
+    });
+  }
+  function showGuide(s) {
+    gStage = s; const g = GUIDE[s];
+    $('b', note).textContent = s + 1; $('span', note).textContent = g.note;
+    placeGuide();
+    gsap.fromTo(arrow, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut', overwrite: true });
+    gsap.fromTo(note, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .45, delay: .55, ease: 'back.out(2.2)', overwrite: true });
+    hls.forEach((h, i) => g.h[i]
+      ? gsap.fromTo(h, { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: .4, delay: .75 + i * .15, overwrite: true })
+      : gsap.to(h, { opacity: 0, duration: .2, overwrite: true }));
+  }
+  gsap.ticker.add(placeGuide);
+
   let cur = -1;
   function setStage(s) {
     if (s === cur) return; cur = s;
+    showGuide(s);
     steps.forEach((li, i) => { li.classList.toggle('active', i === s); li.classList.toggle('done', i < s); });
     status.dataset.s = STATES[s][0]; $('span', status).textContent = STATES[s][1];
     const g = s >= 2;

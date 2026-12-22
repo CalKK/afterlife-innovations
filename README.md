@@ -21,7 +21,10 @@ scripts/        build-preview.py (single-file bundle)
 | What | Where |
 |---|---|
 | Traction numbers | `data-to` attributes in `.stats` (`index.html`) |
-| Team, partners, awards | `#team` and `.logos` / `.awards` in `index.html` |
+| Team, partners | `#team` and `.logos` in `index.html` |
+| Awards carousel | `#awards` in `index.html` (`.aw-card`, images in `assets/awards/`) |
+| Shop (cells, power bank) | `#shop` in `index.html`; WhatsApp link `wa.me/254796120248` |
+| Registry arrow notes | `GUIDE` array in `main.js` |
 | Contact & inquiry email | `#contact` and the footer in `index.html` |
 | Live system links | the two `.launch-card` links in `index.html` |
 
