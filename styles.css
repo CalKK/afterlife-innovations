@@ -542,7 +542,7 @@ img{max-width:100%;display:block}
    Awards — pinned 3D carousel that spins with scroll
    ========================================================= */
 .awards-sec{position:relative;overflow:hidden}
-.aw-pin{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;padding-top:4.5rem;
+.aw-pin{height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;padding-top:4.5rem;
   background:radial-gradient(900px 500px at 50% 62%,#1b1410 0%,var(--ink) 70%)}
 .aw-head{text-align:center}
 .aw-head .kicker{margin-bottom:.7rem}

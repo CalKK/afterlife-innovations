@@ -230,15 +230,100 @@ gsap.from('.prod-tab', { scrollTrigger: { trigger: '.prod-tabs', start: 'top 85%
     num.textContent = String(active + 1).padStart(2, '0');
   }
   layout(); addEventListener('resize', layout);
-  // one full extra turn for drama, landing on each award in turn
-  const TOTAL = STEP * (N - 1) + 360, STOPS = TOTAL / STEP;
-  gsap.to(state, {
-    rot: -TOTAL, ease: 'none', onUpdate: paint,
-    scrollTrigger: {
-      trigger: '#awards', pin: true, refreshPriority: 3, start: 'top top', end: () => '+=' + innerHeight * 3, scrub: .9, anticipatePin: 1,
-      snap: { snapTo: 1 / STOPS, duration: { min: .2, max: .6 }, ease: 'power2.inOut' }
-    }
+
+  /* Strict, one-card-per-gesture stepping.
+     Scrolling DOWN into the section locks the page on card 1; each separate gesture moves exactly
+     one card forward (1 → 2 → 3 → 4), backward gestures are ignored, and the next gesture after
+     card 4 releases the page straight into the following section.
+     Scrolling UP into it mirrors this: card 4 → 3 → 2 → 1, then release upward. */
+  const section = $('#awards');
+  let mode = 'idle';            // idle | down | up | exiting
+  let index = 0, holdY = 0, animating = false;
+  let lastWheel = 0, wheelUsed = false, touchY = null, touchUsed = false, lastScrollY = scrollY;
+
+  // one checkpoint: the moment the section's top edge meets the top of the screen, from either direction
+  const st = ScrollTrigger.create({ trigger: section, start: 'top top' });
+
+  function goTo(i) {
+    index = i; animating = true;
+    gsap.to(state, { rot: -STEP * i, duration: 1, ease: 'power3.inOut', onUpdate: paint, overwrite: true,
+      onComplete: () => { animating = false; } });
+  }
+  function enter(dir) {
+    // a nav-link jump that passes straight over the section is not captured
+    mode = dir; holdY = st.start;
+    scrollTo(0, holdY);
+    wheelUsed = true; touchUsed = true;   // the gesture that brought us here does not also move a card
+    index = dir === 'down' ? 0 : N - 1;
+    gsap.killTweensOf(state); state.rot = -STEP * index; paint(); animating = false;
+  }
+  function leave(dir) {
+    mode = 'exiting';
+    const from = scrollY;
+    const to = dir === 'down'
+      ? st.start + section.offsetHeight            // the next section's top
+      : Math.max(0, st.start - innerHeight);
+    const o = { y: from };
+    gsap.to(o, { y: to, duration: .9, ease: 'power2.inOut', onUpdate: () => scrollTo(0, o.y),
+      onComplete: () => { mode = 'idle'; lastScrollY = scrollY; } });
+  }
+  function step(dir) {               // dir: 'down' | 'up' (gesture direction)
+    if (animating || dir !== mode) return;   // only forward in the entry direction
+    if (mode === 'down') index < N - 1 ? goTo(index + 1) : leave('down');
+    else index > 0 ? goTo(index - 1) : leave('up');
+  }
+  const locked = () => mode !== 'idle';
+
+  addEventListener('wheel', e => {
+    const now = performance.now(), gap = now - lastWheel;
+    lastWheel = now;                                 // tracked always, so the entering flick stays one gesture
+    if (!locked()) return;
+    e.preventDefault();
+    if (mode === 'exiting') return;
+    if (gap > 160) wheelUsed = false;                // a pause between events = a new gesture
+    if (wheelUsed || Math.abs(e.deltaY) < 4) return;
+    wheelUsed = true; step(e.deltaY > 0 ? 'down' : 'up');
+  }, { passive: false });
+
+  addEventListener('touchstart', e => { touchY = e.touches[0].clientY; touchUsed = false; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!locked()) return;
+    e.preventDefault();
+    if (mode === 'exiting' || touchUsed || touchY === null) return;
+    const dy = touchY - e.touches[0].clientY;
+    if (Math.abs(dy) < 40) return;
+    touchUsed = true; step(dy > 0 ? 'down' : 'up');
+  }, { passive: false });
+
+  addEventListener('keydown', e => {
+    if (!locked()) return;
+    const down = ['ArrowDown', 'PageDown', 'End'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
+    const up = ['ArrowUp', 'PageUp', 'Home'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+    if (!down && !up) return;
+    e.preventDefault();
+    if (mode !== 'exiting' && !e.repeat) step(down ? 'down' : 'up');
   });
+
+  // menu / in-page links always work: they release the lock and are never captured on the way past
+  let navJumpUntil = 0;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    navJumpUntil = performance.now() + 1200;
+    if (mode !== 'idle') { gsap.killTweensOf(state); animating = false; mode = 'idle'; }
+  }, true);
+
+  // hold the page still while locked (also stops touch momentum and scrollbar drags)
+  addEventListener('scroll', () => {
+    const y = scrollY, prev = lastScrollY, P = st.start;
+    if (mode === 'down' || mode === 'up') { if (Math.abs(y - holdY) > 1) scrollTo(0, holdY); return; }
+    if (mode !== 'idle') return;
+    lastScrollY = y;
+    if (Math.abs(y - prev) > innerHeight * 1.2 || performance.now() < navJumpUntil) return;   // nav-link jumps pass straight over
+    if (prev < P && y >= P) enter('down');
+    else if (prev > P && y <= P) enter('up');
+  }, { passive: true });
+  ScrollTrigger.addEventListener('refresh', () => { if (mode === 'down' || mode === 'up') { holdY = st.start; scrollTo(0, holdY); } });
+
   gsap.from('.aw-head > *, .aw-nav, .aw-press', { scrollTrigger: { trigger: '#awards', start: 'top 70%' }, y: 30, opacity: 0, stagger: .1, duration: .8, ease: 'power3.out' });
 })();
 
